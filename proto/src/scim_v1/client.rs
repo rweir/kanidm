@@ -171,13 +171,19 @@ pub struct ScimEntryApplication {
 impl fmt::Display for ScimEntryApplication {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         writeln!(f, "---")?;
-        writeln!(f, "name: {}", self.name)?;
-        writeln!(f, "displayname: {}", self.displayname)?;
+        // TODO: this should print one per line, not all on one line!
+        if let Some(classes) = self.attrs.get(&Attribute::Class) {
+            writeln!(f, "class: {}", classes.to_string())?;
+        }
         match self.linked_group.first() {
             Some(group) => writeln!(f, "linked_group: {}", group.value)?,
             None => writeln!(f, "linked_group: <none>")?,
         }
-
+        writeln!(f, "name: {}", self.name)?;
+        writeln!(f, "displayname: {}", self.displayname)?;
+        if let Some(spn) = self.attrs.get(&Attribute::Spn) {
+            writeln!(f, "span: {}", spn)?;
+        }
         writeln!(f, "uuid: {}", self.header.id)
     }
 }
