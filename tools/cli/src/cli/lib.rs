@@ -169,6 +169,7 @@ impl KanidmClientParser {
             KanidmClientOpt::CSelf { commands } => commands.exec(self).await,
             KanidmClientOpt::Person { commands } => commands.exec(self).await,
             KanidmClientOpt::ServiceAccount { commands } => commands.exec(self).await,
+            KanidmClientOpt::Application { commands } => { println!("I'm an admin command! variant: {:?}", commands); todo!() },
             KanidmClientOpt::Group { commands } => commands.exec(self).await,
             KanidmClientOpt::Graph(gops) => gops.exec(self).await,
             KanidmClientOpt::System { commands } => commands.exec(self).await,

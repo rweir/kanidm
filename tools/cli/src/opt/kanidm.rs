@@ -379,6 +379,13 @@ pub struct AccountCreateOpt {
 }
 
 #[derive(Debug, Subcommand, Clone)]
+pub enum Applications {
+    /// List the applications that can use app-specific passwords
+    #[clap(name = "list")]
+    List,
+}
+
+#[derive(Debug, Subcommand, Clone)]
 pub enum ApplicationSpecificPassword {
     /// List the user's application specific passwords
     #[clap(name = "list")]
@@ -1500,6 +1507,11 @@ pub enum KanidmClientOpt {
     ServiceAccount {
         #[clap(subcommand)]
         commands: ServiceAccountOpt,
+    },
+    /// Actions to manage applications
+    Application {
+        #[clap(subcommand)]
+        commands: ApplicationOpt,
     },
     /// Prints graphviz dot file of all groups
     #[clap(name = "graph")]
