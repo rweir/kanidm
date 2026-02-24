@@ -7,8 +7,6 @@ impl ApplicationOpt {
     pub async fn exec(&self, opt: KanidmClientParser) {
         match self {
             ApplicationOpt::List => {
-                // TODO: remove
-                println!("Listing apps!");
                 let client = opt.to_client(OpType::Read).await;
                 match client.idm_application_list(None).await {
                     Ok(application_list) => {
@@ -22,8 +20,6 @@ impl ApplicationOpt {
                 }
             }
             ApplicationOpt::Get(named) => {
-                // TODO: remove
-                println!("Getting app: {:?}", named);
                 let client = opt.to_client(OpType::Read).await;
                 match client.idm_application_get(named.name.as_str(), None).await {
                     Ok(app) => {
@@ -35,8 +31,7 @@ impl ApplicationOpt {
                 }
             }
             ApplicationOpt::Delete(named) => {
-                println!("Deleting app: {:?}", named);
-                let client = opt.to_client(OpType::Read).await;
+                let client = opt.to_client(OpType::Write).await;
                 match client.idm_application_delete(named.name.as_str()).await {
                     Ok(_) => {}
                     Err(e) => {
@@ -49,13 +44,7 @@ impl ApplicationOpt {
                 displayname,
                 linked_group,
             } => {
-                // TODO: remove
-                println!(
-                    "Creating app: name: {:?}, displayname: {:?}, linked_group: {:?}",
-                    name, displayname, linked_group
-                );
-                // TODO: should this be `Read`?  Really?
-                let client = opt.to_client(OpType::Read).await;
+                let client = opt.to_client(OpType::Write).await;
                 let app = ScimEntryApplicationPost {
                     name: name.to_string(),
                     displayname: displayname.to_string(),
@@ -67,17 +56,14 @@ impl ApplicationOpt {
                         error!("Error creating an application -> {:?}", e);
                     }
                 }
-            }
-            ApplicationOpt::ChangeGroupAssociation { name, linked_group } => {
-                // TODO: remove
-                println!(
-                    "Changing associated group for app:  {:?}, new group: {:?}",
-                    name, linked_group
-                );
-                let _client = opt.to_client(OpType::Read).await;
-                // TODO: implement this - there isn't an api for it
-                // under `client.idm_application_*`, unfortunately
-            }
+            } // ApplicationOpt::ChangeGroupAssociation { name, linked_group } => {
+              //     println!(
+              //         "Changing associated group for app:  {:?}, new group: {:?}",
+              //         name, linked_group
+              //     );
+              //     // TODO: implement this - there isn't an api for it
+              //     // under `client.idm_application_*`, unfortunately
+              // }
         };
     }
 }

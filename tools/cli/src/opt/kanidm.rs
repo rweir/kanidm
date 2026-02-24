@@ -731,7 +731,7 @@ pub enum ApplicationOpt {
     /// List applications installed in the system
     #[clap(name = "list")]
     List,
-    /// Get details of an application
+    /// Get details of an application by name or uuid
     #[clap(name = "get")]
     Get(Named),
     /// Create an application
@@ -741,12 +741,12 @@ pub enum ApplicationOpt {
         displayname: String,
         linked_group: String,
     },
-    /// Delete an application
+    /// Delete an application by name or uuid
     #[clap(name = "delete")]
     Delete(Named),
-    /// Change the group associated with the application
-    #[clap(name = "change-group-association")]
-    ChangeGroupAssociation { name: String, linked_group: String },
+    // /// Change the group associated with the application
+    // #[clap(name = "change-group-association")]
+    // ChangeGroupAssociation { name: String, linked_group: String },
 }
 
 #[derive(Debug, Subcommand, Clone)]
