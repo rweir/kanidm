@@ -744,6 +744,9 @@ pub enum ApplicationOpt {
     /// Delete an application
     #[clap(name = "delete")]
     Delete(Named),
+    /// Change the group associated with the application
+    #[clap(name = "change-group-association")]
+    ChangeGroupAssociation { name: String, linked_group: String },
 }
 
 #[derive(Debug, Subcommand, Clone)]

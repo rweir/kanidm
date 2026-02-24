@@ -22,6 +22,12 @@ impl ApplicationOpt {
                     name, displayname, linked_group
                 );
             }
+            ApplicationOpt::ChangeGroupAssociation { name, linked_group } => {
+                println!(
+                    "Changing associated group for app:  {:?}, new group: {:?}",
+                    name, linked_group
+                );
+            }
         }
     }
 }
