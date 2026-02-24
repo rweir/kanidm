@@ -12,7 +12,7 @@ impl ApplicationOpt {
                 match client.idm_application_list(None).await {
                     Ok(application_list) => {
                         for app in application_list.resources {
-                            println!("app: {:?}", app);
+                            opt.output_mode.print_message(app);
                         }
                     }
                     Err(e) => {

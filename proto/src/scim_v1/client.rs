@@ -10,6 +10,7 @@ use serde_with::OneOrMany;
 use serde_with::{base64, formats, serde_as, skip_serializing_none};
 use sshkey_attest::proto::PublicKey as SshPublicKey;
 use std::collections::{BTreeMap, BTreeSet};
+use std::fmt::{self};
 use std::num::NonZeroU64;
 use time::format_description::well_known::Rfc3339;
 use time::OffsetDateTime;
@@ -152,7 +153,7 @@ pub struct ScimEntryApplicationPost {
 }
 
 #[serde_as]
-#[derive(Deserialize, Debug, Clone)]
+#[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(rename_all = "snake_case")]
 pub struct ScimEntryApplication {
     #[serde(flatten)]
@@ -165,6 +166,19 @@ pub struct ScimEntryApplication {
 
     #[serde(flatten)]
     pub attrs: BTreeMap<Attribute, JsonValue>,
+}
+
+impl fmt::Display for ScimEntryApplication {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        writeln!(f, "name: {}", self.name)?;
+        writeln!(f, "displayname: {}", self.displayname)?;
+        writeln!(
+            f,
+            "linked_group: {}",
+            self.linked_group.get(0).unwrap().value
+        )?;
+        writeln!(f, "uuid: {}", "no idea")
+    }
 }
 
 #[serde_as]
