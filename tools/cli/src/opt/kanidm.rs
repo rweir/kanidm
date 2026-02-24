@@ -379,13 +379,6 @@ pub struct AccountCreateOpt {
 }
 
 #[derive(Debug, Subcommand, Clone)]
-pub enum Applications {
-    /// List the applications that can use app-specific passwords
-    #[clap(name = "list")]
-    List,
-}
-
-#[derive(Debug, Subcommand, Clone)]
 pub enum ApplicationSpecificPassword {
     /// List the user's application specific passwords
     #[clap(name = "list")]
