@@ -2,8 +2,8 @@ use crate::common::try_expire_at_from_string;
 use crate::OpType;
 use crate::{
     handle_client_error, password_prompt, AccountCertificate, AccountCredential, AccountRadius,
-    AccountSsh, AccountUserAuthToken, AccountValidity, KanidmClientParser, OutputMode, PersonOpt,
-    PersonPosix,
+    AccountSsh, AccountUserAuthToken, AccountValidity, ApplicationSpecificPassword,
+    KanidmClientParser, OutputMode, PersonOpt, PersonPosix,
 };
 use dialoguer::theme::ColorfulTheme;
 use dialoguer::{Confirm, Input, Password, Select};
@@ -40,10 +40,29 @@ impl PersonOpt {
             // id/cred/primary/set
             PersonOpt::Credential { commands } => commands.exec(opt).await,
             PersonOpt::ApplicationPassword { commands } => match commands {
-                _ =>  {
-                    println!("managed to get in here!  variant: {:?}", commands);
-                    todo!()
-                },
+                ApplicationSpecificPassword::List { aopts: _ } => {
+                    println!("listing applications!");
+                }
+                ApplicationSpecificPassword::Create {
+                    aopts: _,
+                    app,
+                    label,
+                } => {
+                    println!(
+                        "Creating password for app: {:?} with label: {:?}",
+                        app, label
+                    );
+                }
+                ApplicationSpecificPassword::ListApplications { aopts: _ } => {
+                    println!("Listing applications!");
+                }
+                ApplicationSpecificPassword::Delete {
+                    aopts: _,
+                    app,
+                    label,
+                } => {
+                    println!("Deleting password, app: {:?}, label: {:?}", app, label);
+                }
             },
             PersonOpt::Radius { commands } => match commands {
                 AccountRadius::Show(aopt) => {
