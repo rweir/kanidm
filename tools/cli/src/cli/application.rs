@@ -36,6 +36,13 @@ impl ApplicationOpt {
             }
             ApplicationOpt::Delete(named) => {
                 println!("Deleting app: {:?}", named);
+                let client = opt.to_client(OpType::Read).await;
+                match client.idm_application_delete(named.name.as_str()).await {
+                    Ok(_) => {}
+                    Err(e) => {
+                        error!("Error deleting application -> {:?}", e);
+                    }
+                }
             }
             ApplicationOpt::Create {
                 name,
