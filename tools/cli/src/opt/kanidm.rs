@@ -737,10 +737,20 @@ pub struct ServiceAccountUpdateOpt {
 pub enum ApplicationOpt {
     /// List applications installed in the system
     #[clap(name = "list")]
-    List {
-        #[clap(subcommand)]
-        commands: ServiceAccountCredential,
+    List,
+    /// Get details of an application
+    #[clap(name = "get")]
+    Get(Named),
+    /// Create an application
+    #[clap(name = "create")]
+    Create {
+        name: String,
+        displayname: String,
+        linked_group: String,
     },
+    /// Delete an application
+    #[clap(name = "delete")]
+    Delete(Named),
 }
 
 #[derive(Debug, Subcommand, Clone)]
