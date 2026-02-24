@@ -8,8 +8,13 @@ impl ApplicationOpt {
                 println!("Listing apps!");
                 let client = opt.to_client(OpType::Read).await;
                 match client.idm_application_list(None).await {
-                    whatever => {
-                        println!("Got a result: {:?}", whatever);
+                    Ok(application_list) => {
+                        for app in application_list.resources {
+                            println!("app: {:?}", app);
+                        }
+                    }
+                    Err(e) => {
+                        error!("Error getting application list -> {:?}", e);
                     }
                 }
             }
