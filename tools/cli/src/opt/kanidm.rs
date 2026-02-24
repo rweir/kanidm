@@ -386,6 +386,34 @@ pub enum ApplicationSpecificPassword {
         #[clap(flatten)]
         aopts: AccountCommonOpt,
     },
+    /// List the applications the user could create passwords for
+    #[clap(name = "list-applications")]
+    ListApplications {
+        #[clap(flatten)]
+        aopts: AccountCommonOpt,
+    },
+    /// Create an application specific password
+    #[clap(name = "create")]
+    Create {
+        #[clap(flatten)]
+        aopts: AccountCommonOpt,
+
+        /// Name or UUID of the application
+        app: String,
+        /// Arbitrary label for this specific password
+        label: String,
+    },
+    /// Delete an application specific password
+    #[clap(name = "delete")]
+    Delete {
+        #[clap(flatten)]
+        aopts: AccountCommonOpt,
+
+        /// Name or UUID of the application
+        app: String,
+        /// Label for the specific password
+        label: String,
+    },
 }
 
 #[derive(Debug, Subcommand, Clone)]
