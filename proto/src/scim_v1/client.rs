@@ -175,8 +175,7 @@ impl fmt::Display for ScimEntryApplication {
         if let Some(group) = self.linked_group.first() {
             writeln!(f, "linked_group: {}", group.value)?;
         }
-
-        writeln!(f, "uuid: {}", "no idea")
+        writeln!(f, "uuid: {}", self.header.id)
     }
 }
 
