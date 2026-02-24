@@ -1,10 +1,17 @@
+use crate::OpType;
 use crate::{ApplicationOpt, KanidmClientParser};
 
 impl ApplicationOpt {
-    pub async fn exec(&self, _opt: KanidmClientParser) {
+    pub async fn exec(&self, opt: KanidmClientParser) {
         match self {
             ApplicationOpt::List => {
                 println!("Listing apps!");
+                let client = opt.to_client(OpType::Read).await;
+                match client.idm_application_list(None).await {
+                    whatever => {
+                        println!("Got a result: {:?}", whatever);
+                    }
+                }
             }
             ApplicationOpt::Get(named) => {
                 println!("Getting app: {:?}", named);
