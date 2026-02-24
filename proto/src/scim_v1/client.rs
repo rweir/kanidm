@@ -172,11 +172,10 @@ impl fmt::Display for ScimEntryApplication {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         writeln!(f, "name: {}", self.name)?;
         writeln!(f, "displayname: {}", self.displayname)?;
-        writeln!(
-            f,
-            "linked_group: {}",
-            self.linked_group.get(0).unwrap().value
-        )?;
+        if let Some(group) = self.linked_group.first() {
+            writeln!(f, "linked_group: {}", group.value)?;
+        }
+
         writeln!(f, "uuid: {}", "no idea")
     }
 }
