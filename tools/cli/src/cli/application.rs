@@ -55,10 +55,7 @@ impl ApplicationOpt {
                     linked_group: ScimReference::from(linked_group),
                 };
                 match client.idm_application_create(&app).await {
-                    Ok(r) => {
-                        // TODO: remove
-                        println!("got a response! {:?}", r);
-                    }
+                    Ok(_) => {}
                     Err(e) => {
                         error!("Error creating an application -> {:?}", e);
                     }
