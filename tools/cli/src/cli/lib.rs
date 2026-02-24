@@ -24,6 +24,7 @@ use uuid::Uuid;
 
 include!("../opt/kanidm.rs");
 
+mod application;
 mod common;
 mod domain;
 mod graph;
@@ -38,7 +39,6 @@ mod session;
 mod synch;
 mod system_config;
 mod webauthn;
-mod application;
 
 /// Throws an error and exits the program when we get an error
 pub(crate) fn handle_client_error(response: ClientError, _output_mode: OutputMode) {
@@ -169,7 +169,7 @@ impl KanidmClientParser {
             KanidmClientOpt::CSelf { commands } => commands.exec(self).await,
             KanidmClientOpt::Person { commands } => commands.exec(self).await,
             KanidmClientOpt::ServiceAccount { commands } => commands.exec(self).await,
-            KanidmClientOpt::Application { commands } => { println!("I'm an admin command! variant: {:?}", commands); todo!() },
+            KanidmClientOpt::Application { commands } => commands.exec(self).await,
             KanidmClientOpt::Group { commands } => commands.exec(self).await,
             KanidmClientOpt::Graph(gops) => gops.exec(self).await,
             KanidmClientOpt::System { commands } => commands.exec(self).await,
