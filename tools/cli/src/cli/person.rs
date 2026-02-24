@@ -41,7 +41,7 @@ impl PersonOpt {
             PersonOpt::Credential { commands } => commands.exec(opt).await,
             PersonOpt::ApplicationPassword { commands } => match commands {
                 _ =>  {
-                    println!("managed to get in here!");
+                    println!("managed to get in here!  variant: {:?}", commands);
                     todo!()
                 },
             },
