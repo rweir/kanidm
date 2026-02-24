@@ -379,6 +379,16 @@ pub struct AccountCreateOpt {
 }
 
 #[derive(Debug, Subcommand, Clone)]
+pub enum ApplicationSpecificPassword {
+    /// List the user's application specific passwords
+    #[clap(name = "list")]
+    List {
+        #[clap(flatten)]
+        aopts: AccountCommonOpt,
+    },
+}
+
+#[derive(Debug, Subcommand, Clone)]
 pub enum AccountCredential {
     /// Show the status of this accounts credentials.
     #[clap(name = "status")]
@@ -542,6 +552,12 @@ pub enum PersonOpt {
         #[clap(subcommand)]
         commands: AccountCredential,
     },
+    /// Manage the application-specific passwords this person uses for authentication
+    #[clap(name = "application-password")]
+    ApplicationPassword {
+        #[clap(subcommand)]
+        commands: ApplicationSpecificPassword,
+    },
     /// Manage radius access for this person
     #[clap(name = "radius")]
     Radius {
@@ -680,6 +696,16 @@ pub struct ServiceAccountUpdateOpt {
         help = "Set the mail address, can be set multiple times for multiple addresses. The first listed mail address is the 'primary'"
     )]
     mail: Option<Vec<String>>,
+}
+
+#[derive(Debug, Subcommand, Clone)]
+pub enum ApplicationOpt {
+    /// List applications installed in the system
+    #[clap(name = "list")]
+    List {
+        #[clap(subcommand)]
+        commands: ServiceAccountCredential,
+    },
 }
 
 #[derive(Debug, Subcommand, Clone)]

@@ -39,6 +39,12 @@ impl PersonOpt {
         match self {
             // id/cred/primary/set
             PersonOpt::Credential { commands } => commands.exec(opt).await,
+            PersonOpt::ApplicationPassword { commands } => match commands {
+                _ =>  {
+                    println!("managed to get in here!");
+                    todo!()
+                },
+            },
             PersonOpt::Radius { commands } => match commands {
                 AccountRadius::Show(aopt) => {
                     let client = opt.to_client(OpType::Read).await;
