@@ -22,6 +22,15 @@ impl ApplicationOpt {
             }
             ApplicationOpt::Get(named) => {
                 println!("Getting app: {:?}", named);
+                let client = opt.to_client(OpType::Read).await;
+                match client.idm_application_get(named.name.as_str(), None).await {
+                    Ok(app) => {
+                        opt.output_mode.print_message(app);
+                    }
+                    Err(e) => {
+                        error!("Error getting application list -> {:?}", e);
+                    }
+                }
             }
             ApplicationOpt::Delete(named) => {
                 println!("Deleting app: {:?}", named);
